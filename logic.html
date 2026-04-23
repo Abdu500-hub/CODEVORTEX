@@ -1,0 +1,96 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحكم في المسار | CodeVortex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #080a0f; --card-bg: #11141d; --accent: #00f2ff; --text-main: #ffffff; --text-dim: #a0a0a0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text-main); line-height: 1.8; padding-top: 100px; }
+        #progress-container { position: fixed; top: 0; width: 100%; height: 5px; background: rgba(255,255,255,0.05); z-index: 2000; }
+        #progress-bar { height: 100%; background: var(--accent); width: 0%; box-shadow: 0 0 15px var(--accent); }
+        nav { position: fixed; top: 0; width: 100%; padding: 15px 8%; background: rgba(8, 10, 15, 0.9); backdrop-filter: blur(10px); display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 1000; }
+        .logo { font-weight: 900; font-size: 1.5rem; text-decoration: none; color: #fff; }
+        .logo span { color: var(--accent); }
+        .article-wrapper { max-width: 900px; margin: 40px auto; padding: 40px; background: var(--card-bg); border-radius: 25px; border: 1px solid rgba(255,255,255,0.03); }
+        h1 { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; text-align: center; }
+        .post-meta { text-align: center; color: var(--text-dim); margin-bottom: 40px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        h2 { color: var(--accent); margin: 35px 0 15px; font-size: 1.8rem; border-right: 4px solid var(--accent); padding-right: 15px; }
+        p { margin-bottom: 20px; font-size: 1.1rem; color: #d1d1d1; text-align: justify; }
+        .code-window { background: #0d0f14; border-radius: 12px; margin: 30px 0; border: 1px solid #2d2d2d; overflow: hidden; }
+        .window-header { background: #1a1d23; padding: 10px; display: flex; gap: 8px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        pre { padding: 20px; overflow-x: auto; color: #71eaff; font-family: monospace; direction: ltr; }
+        .sources { margin-top: 50px; padding: 25px; background: rgba(255,255,255,0.02); border-radius: 15px; border-right: 5px solid var(--accent); }
+        .sources a { color: var(--accent); text-decoration: none; display: block; margin-top: 10px; }
+        footer { text-align: center; padding: 40px; color: var(--text-dim); }
+    </style>
+</head>
+<body>
+    <div id="progress-container"><div id="progress-bar"></div></div>
+    <nav><a href="index.html" class="logo">CODE<span>VORTEX</span></a><a href="articles.html" style="color:var(--accent); text-decoration:none;">← العودة للمقالات</a></nav>
+
+    <main class="article-wrapper">
+        <header class="post-header">
+            <h1>إتقان المنطق البرمجي: If Statements & Loops</h1>
+            <div class="post-meta">بواسطة CODEVORTEX • تحديث أبريل 2026</div>
+        </header>
+
+        <section class="content">
+            <p>مرحباً بك في عالم المنطق. البرمجة ليست مجرد كتابة أوامر تنفذ وراء بعضها، بل هي القدرة على جعل الكمبيوتر "يفكر" ويختار الطريق الصحيح بناءً على معطيات متغيرة. في هذا المقال الطويل، سنشرح كيف تتحكم في تدفق كود الجافا سكريبت الخاص بك.</p>
+
+            <h2>أولاً: الشروط (Conditionals)</h2>
+            <p>تخيل أنك تبني نظام دخول لموقعك. إذا كان المستخدم يملك حساباً، اسمح له بالدخول؛ وإذا لم يكن، وجهه لصفحة التسجيل. هنا نستخدم `if` و `else`. في الجافا سكريبت الحديثة، نملك أيضاً الـ `Switch` التي نستخدمها عندما يكون لدينا خيارات كثيرة جداً (مثل اختيار لغة الموقع).</p>
+
+            <div class="code-window">
+                <div class="window-header">
+                    <div class="dot" style="background:#ff5f56"></div><div class="dot" style="background:#ffbd2e"></div><div class="dot" style="background:#27c93f"></div>
+                </div>
+                <pre><code>// مثال على نظام رتب المستخدمين
+let role = "admin";
+
+if (role === "admin") {
+    console.log("لديك صلاحيات كاملة للوحة التحكم.");
+} else if (role === "editor") {
+    console.log("يمكنك تعديل المقالات فقط.");
+} else {
+    console.log("مرحباً بك كزائر.");
+}</code></pre>
+            </div>
+
+            <h2>ثانياً: الحلقات التكرارية (Loops)</h2>
+            <p>لماذا نستخدم الـ Loops؟ تخيل أنك تريد طباعة اسم 100 طالب من قاعدة بيانات **Firebase** التي تستخدمها. هل ستكتب `console.log` مئة مرة؟ طبعاً لا! هنا تأتي الـ `for loop` و الـ `while`. الحلقات تسمح لك بتكرار عملية معينة ملايين المرات في أجزاء من الثانية دون إجهاد الكود.</p>
+
+            <div class="code-window">
+                <div class="window-header">
+                    <div class="dot" style="background:#ff5f56"></div><div class="dot" style="background:#ffbd2e"></div><div class="dot" style="background:#27c93f"></div>
+                </div>
+                <pre><code>// طباعة أرقام من 1 إلى 5 باستخدام Loop
+for (let i = 1; i <= 5; i++) {
+    console.log("الرقم الحالي هو: " + i);
+}
+// النتيجة سريعة ومنظمة جداً</code></pre>
+            </div>
+
+            <h2>ثالثاً: نصيحة "CODEVORTEX" للمحترفين</h2>
+            <p>لا تبالغ في استخدام الـ Loops المتداخلة (Nested Loops) لأنها تقتل أداء الموقع. دائماً ابحث عن طرق أذكى لتصفية البيانات، وهذا ما سنتعلمه في مقال "احتراف المصفوفات". تذكر دائماً أن الكود البسيط هو الكود الأسرع.</p>
+
+            <div class="sources">
+                <h3>المصادر الموثوقة:</h3>
+                <a href="https://developer.mozilla.org/ar/docs/Web/JavaScript/Guide/Control_flow_and_error_handling" target="_blank">1. مرجع MDN للتحكم في المسار</a>
+                <a href="https://javascript.info/ifelse" target="_blank">2. شرح الشروط من Javascript.info</a>
+            </div>
+        </section>
+    </main>
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>

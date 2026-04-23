@@ -1,0 +1,183 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>احتراف المصفوفات | CODEVORTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030509;
+            --glass: rgba(17, 25, 40, 0.75);
+            --accent: #ff007b; /* لون نيون وردي حاد */
+            --secondary: #00d4ff; /* لون نيون أزرق */
+            --text: #ffffff;
+            --code-bg: #010409;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { 
+            background: var(--bg); 
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 123, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 20%);
+            color: var(--text); 
+            line-height: 1.8; 
+            overflow-x: hidden;
+        }
+
+        /* Progress Bar */
+        #scroll-progress { position: fixed; top: 0; width: 100%; height: 5px; background: rgba(255,255,255,0.05); z-index: 2000; }
+        #progress-bar { height: 100%; background: linear-gradient(to left, var(--accent), var(--secondary)); width: 0%; box-shadow: 0 0 20px var(--accent); }
+
+        nav { 
+            position: fixed; top: 0; width: 100%; padding: 20px 8%; 
+            background: rgba(3, 5, 9, 0.8); backdrop-filter: blur(15px); 
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1); z-index: 1000; 
+        }
+        .logo { font-weight: 900; font-size: 1.8rem; text-decoration: none; color: #fff; letter-spacing: 2px; }
+        .logo span { color: var(--accent); }
+
+        .container { max-width: 1100px; margin: 120px auto 60px; padding: 0 20px; }
+
+        /* Header Section */
+        .hero-section { text-align: center; margin-bottom: 80px; }
+        .category-tag { 
+            background: rgba(255, 0, 123, 0.1); color: var(--accent); 
+            padding: 5px 25px; border-radius: 50px; border: 1px solid var(--accent);
+            font-weight: bold; font-size: 0.9rem; margin-bottom: 25px; display: inline-block;
+        }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; margin-bottom: 20px; }
+        .gradient-text { background: linear-gradient(45deg, #fff, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Article Body with Glassmorphism */
+        .article-card { 
+            background: var(--glass); backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 40px;
+            padding: 60px; box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+
+        h2 { color: var(--secondary); font-size: 2.2rem; margin: 50px 0 25px; position: relative; }
+        h2::after { content: ''; position: absolute; bottom: -5px; right: 0; width: 60px; height: 4px; background: var(--accent); }
+        
+        p { font-size: 1.25rem; color: #e1e1e1; margin-bottom: 30px; text-align: justify; }
+
+        /* Modern Code Box */
+        .code-container { 
+            background: var(--code-bg); border-radius: 20px; margin: 40px 0; 
+            border: 1px solid #30363d; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+        .code-header { background: #161b22; padding: 15px 25px; display: flex; justify-content: space-between; border-bottom: 1px solid #30363d; }
+        .dots { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        pre { padding: 30px; overflow-x: auto; font-family: 'Consolas', monospace; direction: ltr; font-size: 1.15rem; color: #a5d6ff; }
+        .comment { color: #8b949e; }
+        .method { color: #d2a8ff; font-weight: bold; }
+
+        /* Pro Tip Box */
+        .tip-box { 
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 123, 0.1));
+            border-left: 6px solid var(--secondary); padding: 30px; border-radius: 20px;
+            margin: 40px 0; font-size: 1.2rem;
+        }
+
+        .footer-credit { text-align: center; margin-top: 100px; padding-bottom: 40px; color: #666; }
+
+        @media (max-width: 768px) {
+            .article-card { padding: 30px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"><div id="progress-bar"></div></div>
+
+    <nav>
+        <a href="index.html" class="logo">CODE<span>VORTEX</span></a>
+        <div style="font-weight: bold; color: var(--secondary);">JS MASTERCLASS</div>
+    </nav>
+
+    <div class="container">
+        <header class="hero-section">
+            <span class="category-tag">DATA STRUCTURES</span>
+            <h1>احتراف المصفوفات: قمة القوة في <span class="gradient-text">JavaScript</span></h1>
+            <p style="color: #8b949e; font-size: 1.4rem;">لماذا تعتبر ميثودز Map و Filter و Reduce هي عصب البرمجة الحديثة؟</p>
+        </header>
+
+        <article class="article-card">
+            <p>المصفوفات (Arrays) ليست مجرد "قائمة" من البيانات، بل هي المحرك الذي يدير تدفق المعلومات في تطبيقاتك. إذا كنت تطمح لبناء منصة مثل **CODEVORTEX**، عليك أن تدرك أن التعامل الذكي مع البيانات هو ما يفرق بين المبرمج الهاوي والمحترف.</p>
+
+            <h2>لماذا نترك Loops القديمة؟</h2>
+            <p>في الماضي، كنا نستخدم `for loop` لكل شيء. لكن في 2026، الكود النظيف (Clean Code) يتطلب استخدام "الميثودز الوظيفية" (Functional Methods). هذه الطرق ليست فقط أسرع في الكتابة، بل هي أسهل في القراءة، الاختبار، والصيانة.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="dots">
+                        <div class="dot" style="background: #ff5f56;"></div>
+                        <div class="dot" style="background: #ffbd2e;"></div>
+                        <div class="dot" style="background: #27c93f;"></div>
+                    </div>
+                    <span style="font-size: 0.8rem; color: #8b949e;">MasteringArrays.js</span>
+                </div>
+                <pre><code><span class="comment">// قائمة المنتجات في المتجر</span>
+const products = [
+    { name: 'Laptop', price: 1200, category: 'Tech' },
+    { name: 'Mouse', price: 50, category: 'Tech' },
+    { name: 'Keyboard', price: 150, category: 'Tech' },
+    { name: 'Shirt', price: 30, category: 'Fashion' }
+];
+
+<span class="comment">// 1. استخدام Filter لاستخراج منتجات التكنولوجيا فقط</span>
+const techOnly = products.<span class="method">filter</span>(item => item.category === 'Tech');
+
+<span class="comment">// 2. استخدام Map لزيادة الأسعار بنسبة 10% (ضريبة القيمة المضافة)</span>
+const updatedPrices = techOnly.<span class="method">map</span>(item => ({
+    ...item,
+    price: item.price * 1.1
+}));
+
+console.<span class="method">log</span>(updatedPrices);</code></pre>
+            </div>
+
+            <h2>سحر الميثود .map()</h2>
+            <p>مهمة `map` بسيطة لكنها عبقرية: هي تأخذ مصفوفتك القديمة، وتمر على كل عنصر فيها لتعديله بناءً على قانون تضعه أنت، ثم تخرج لك "مصفوفة جديدة تماماً" بنفس الطول. هذه الميثود هي العمود الفقري لمكتبات مثل React، حيث تُستخدم لتحويل البيانات إلى عناصر واجهة مستخدم (UI Components).</p>
+
+            <div class="tip-box">
+                <strong>💡 نصيحة CODEVORTEX:</strong> ميثود `map` و `filter` لا يغيران المصفوفة الأصلية (Immutability). هذه ميزة أمنية برمجية تمنع حدوث أخطاء غير متوقعة في البيانات الأصلية لموقعك.
+            </div>
+
+            <h2>الفلترة الذكية بـ .filter()</h2>
+            <p>تخيل أن لديك 10,000 طالب في قاعدة بياناتك وتريد فقط من نجحوا في اختبار الجافا سكريبت. بدلاً من كتابة شروط معقدة، `filter` تقوم بالمهمة بكلمة واحدة. هي تطلب منك "شرطاً"، وأي عنصر يحقق هذا الشرط (True) يتم ضمه للمصفوفة الجديدة، والباقي يتم استبعاده فوراً.</p>
+
+            <blockquote>
+                "المبرمج العظيم ليس من يكتب كوداً يعمل، بل من يكتب كوداً يفهمه البشر قبل الآلات."
+            </blockquote>
+
+            <div class="sources-box" style="margin-top: 60px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">المصادر المعتمدة:</h3>
+                <ul style="list-style: none;">
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map" style="color: var(--secondary); text-decoration: none;">1. مرجع MDN لميثود Map</a></li>
+                    <li><a href="https://javascript.info/array-methods" style="color: var(--secondary); text-decoration: none;">2. شرح مصفوفات JavaScript.info</a></li>
+                    <li><a href="https://www.w3schools.com/jsref/jsref_filter.asp" style="color: var(--secondary); text-decoration: none;">3. تمارين Filter من W3Schools</a></li>
+                </ul>
+            </div>
+        </article>
+
+        <footer class="footer-credit">
+            <p>&copy; 2026 CODEVORTEX ACADEMY. Built with passion for the next generation of developers.</p>
+        </footer>
+    </div>
+
+    <script>
+        // تحريك شريط التقدم النيون
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>

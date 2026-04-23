@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدخل إلى JavaScript 2026 | CodeVortex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080a0f;
+            --card-bg: #11141d;
+            --accent: #00f2ff;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text-main); line-height: 1.8; padding-top: 100px; }
+
+        /* Progress Bar */
+        #progress-container { position: fixed; top: 0; width: 100%; height: 5px; background: rgba(255,255,255,0.05); z-index: 2000; }
+        #progress-bar { height: 100%; background: var(--accent); width: 0%; box-shadow: 0 0 15px var(--accent); }
+
+        nav { position: fixed; top: 0; width: 100%; padding: 15px 8%; background: rgba(8, 10, 15, 0.9); backdrop-filter: blur(10px); display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 1000; }
+        .logo { font-weight: 900; font-size: 1.5rem; text-decoration: none; color: #fff; }
+        .logo span { color: var(--accent); }
+
+        .article-wrapper { max-width: 900px; margin: 40px auto; padding: 40px; background: var(--card-bg); border-radius: 25px; border: 1px solid rgba(255,255,255,0.03); }
+        h1 { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; text-align: center; }
+        .post-meta { text-align: center; color: var(--text-dim); margin-bottom: 40px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+
+        h2 { color: var(--accent); margin: 35px 0 15px; font-size: 1.8rem; }
+        p { margin-bottom: 20px; font-size: 1.1rem; color: #d1d1d1; text-align: justify; }
+
+        /* Code Block */
+        .code-window { background: #0d0f14; border-radius: 12px; margin: 30px 0; border: 1px solid #2d2d2d; overflow: hidden; }
+        .window-header { background: #1a1d23; padding: 10px; display: flex; gap: 8px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        pre { padding: 20px; overflow-x: auto; color: #71eaff; font-family: monospace; direction: ltr; }
+
+        .sources { margin-top: 50px; padding: 25px; background: rgba(255,255,255,0.02); border-radius: 15px; border-right: 5px solid var(--accent); }
+        .sources a { color: var(--accent); text-decoration: none; display: block; margin-top: 10px; }
+        
+        footer { text-align: center; padding: 40px; color: var(--text-dim); }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <nav>
+        <a href="index.html" class="logo">CODE<span>VORTEX</span></a>
+        <a href="articles.html" style="color:var(--accent); text-decoration:none;">← العودة للمقالات</a>
+    </nav>
+
+    <main class="article-wrapper">
+        <header class="post-header">
+            <h1>مدخل إلى JavaScript 2026: لغة المستقبل</h1>
+            <div class="post-meta">بواسطة Ahmed • تحديث أبريل 2026</div>
+        </header>
+
+        <section class="content">
+            <p>تعتبر جافا سكريبت اليوم هي العمود الفقري لشبكة الإنترنت العالمية. لم تعد مجرد لغة بسيطة لإضافة بعض الحركات في الصفحة، بل أصبحت لغة برمجية متكاملة تُستخدم في بناء المواقع الضخمة، تطبيقات الموبايل، وحتى الذكاء الاصطناعي.</p>
+
+            <h2>لماذا جافا سكريبت في 2026؟</h2>
+            <p>مع التطور السريع في محركات المتصفحات مثل V8، أصبحت JS تنافس اللغات القوية في السرعة. بالإضافة إلى ذلك، فإن مجتمع المطورين يوفر آلاف المكتبات الجاهزة التي تسهل عليك بناء أي فكرة تخطر ببالك في وقت قياسي.</p>
+
+            <div class="code-window">
+                <div class="window-header">
+                    <div class="dot" style="background:#ff5f56"></div>
+                    <div class="dot" style="background:#ffbd2e"></div>
+                    <div class="dot" style="background:#27c93f"></div>
+                </div>
+                <pre><code>// تعريف متغير واستخدام Template Literals
+const trainer = "Abdo Tech";
+const message = `مرحباً بك في دورة الجافا سكريبت مع ${trainer}`;
+
+console.log(message);
+// النتيجة: مرحباً بك في دورة الجافا سكريبت مع Abdo Tech</code></pre>
+            </div>
+
+            <h2>الأساسيات التي يجب أن تعرفها</h2>
+            <p>قبل الدخول في المكتبات المعقدة مثل React أو Vue، يجب أن تتقن الـ Vanilla JavaScript. هذا يشمل فهم المتغيرات (let, const)، أنواع البيانات، وكيفية التعامل مع الـ Objects والمصفوفات (Arrays). فهمك للأساسيات هو ما سيجعلك مبرمجاً "ثقيلاً" في سوق العمل.</p>
+
+            <p>في الأجزاء القادمة من هذه السلسلة، سنتعرف على كيفية التحكم في عناصر الصفحة وتغيير الألوان والنصوص برمجياً، وهو ما يسمى بالـ DOM Manipulation.</p>
+
+            <div class="sources">
+                <h3>المصادر الموثوقة لهذه المقالة:</h3>
+                <a href="https://developer.mozilla.org/ar/docs/Web/JavaScript" target="_blank">1. توثيق MDN الرسمي (باللغة العربية)</a>
+                <a href="https://javascript.info/" target="_blank">2. كورس JavaScript.info الشامل</a>
+                <a href="https://www.w3schools.com/js/" target="_blank">3. تعلم JS من W3Schools</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 CodeVortex - جميع الحقوق محفوظة لـ إبداع تيم</footer>
+
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+    <script src="js.js"></script>
+</body>
+</html>

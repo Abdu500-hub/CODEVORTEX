@@ -1,0 +1,152 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتقان الوسائط المتعددة | CODEVORTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #02040a;
+            --accent: #00d4ff;
+            --card-bg: #0d1117;
+            --text: #c9d1d9;
+            --video-glow: rgba(0, 212, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.8; }
+
+        /* Progress Bar */
+        #scroll-progress { position: fixed; top: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.05); z-index: 2000; }
+        #progress-bar { height: 100%; background: var(--accent); width: 0%; box-shadow: 0 0 15px var(--accent); }
+
+        /* Header Section */
+        .hero-article { 
+            height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(rgba(2, 4, 10, 0.85), rgba(2, 4, 10, 0.85)), 
+                        url('https://images.unsplash.com/photo-1492619334760-2240294ad589?q=80&w=1600') center/cover;
+            border-bottom: 1px solid var(--accent); text-align: center;
+        }
+        .hero-article h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; color: #fff; text-shadow: 0 0 30px var(--accent); }
+        .badge { background: var(--accent); color: #000; padding: 5px 25px; border-radius: 50px; font-weight: bold; margin-bottom: 20px; box-shadow: 0 0 15px var(--accent); }
+
+        /* Content Area */
+        .main-wrapper { max-width: 900px; margin: -100px auto 100px; padding: 0 20px; }
+        .article-card { 
+            background: var(--card-bg); border-radius: 35px; padding: 60px; 
+            border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+        }
+
+        h2 { color: var(--accent); font-size: 2.2rem; margin: 45px 0 25px; border-right: 5px solid var(--accent); padding-right: 15px; }
+        p { font-size: 1.25rem; color: #8b949e; margin-bottom: 30px; text-align: justify; }
+
+        /* Multimedia Showcase Box */
+        .media-showcase {
+            background: #010409; border: 1px solid #30363d; border-radius: 20px;
+            padding: 30px; margin: 40px 0; text-align: center;
+            box-shadow: inset 0 0 20px var(--video-glow);
+        }
+        .demo-video {
+            width: 100%; max-width: 600px; border-radius: 15px; border: 2px solid var(--accent);
+            box-shadow: 0 0 30px var(--video-glow);
+        }
+
+        /* Code Window */
+        .code-window { background: #010409; border-radius: 15px; margin: 40px 0; border: 1px solid #30363d; overflow: hidden; }
+        .code-header { background: #161b22; padding: 12px 25px; font-family: monospace; font-size: 0.85rem; border-bottom: 1px solid #30363d; display: flex; justify-content: space-between; }
+        pre { padding: 30px; overflow-x: auto; font-family: 'Consolas', monospace; direction: ltr; color: #79c0ff; font-size: 1.1rem; }
+        .tag { color: #ff7b72; }
+        .attr { color: #d2a8ff; }
+        .val { color: #a5d6ff; }
+
+        .pro-tip { 
+            background: rgba(0, 212, 255, 0.05); border-left: 5px solid var(--accent); 
+            padding: 25px; border-radius: 15px; margin: 40px 0; 
+        }
+
+        footer { text-align: center; padding: 60px; color: #333; border-top: 1px solid #111; font-weight: bold; }
+
+        @media (max-width: 768px) { .article-card { padding: 30px; } }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"><div id="progress-bar"></div></div>
+
+    <header class="hero-article">
+        <span class="badge">الوحدة الثانية: HTML5</span>
+        <h1>Multimedia in Web</h1>
+        <p style="color: #8b949e; font-size: 1.3rem;">إحياء صفحات الويب بالصوت والفيديو</p>
+    </header>
+
+    <main class="main-wrapper">
+        <article class="article-card">
+            <p>في الماضي، كان تشغيل فيديو على موقعك يتطلب إضافات معقدة مثل "Flash Player". ولكن مع ثورة **HTML5**، أصبح المتصفح قادراً على فهم وتشغيل الوسائط المتعددة (فيديو، صوت، رسومات) بشكل أصلي وبأداء فائق السرعة، وهو ما نعتمد عليه في منصة **CODEVORTEX** لعرض شروحاتنا.</p>
+
+            <h2>وسم الفيديو &lt;video&gt;</h2>
+            <p>يعتبر وسم الفيديو من أقوى ممثلات HTML5. فهو لا يعرض المقطع فحسب، بل يمنحك تحكماً كاملاً في الواجهة، التشغيل التلقائي، وحتى كتم الصوت عند البداية.</p>
+
+            <div class="media-showcase">
+                <img src="https://images.unsplash.com/photo-1536243298747-3acd4d8b923c?q=80&w=600" alt="Video Player Interface" class="demo-video">
+                <p style="margin-top: 15px; font-size: 0.9rem; color: var(--accent);">[معاينة: مشغل فيديو متطور يدعم HTML5]</p>
+            </div>
+
+            <div class="code-window">
+                <div class="code-header"><span>video-player.html</span><span>Vortex-UI</span></div>
+                <pre><code><span class="tag">&lt;video</span> <span class="attr">width=</span><span class="val">"100%"</span> <span class="attr">controls</span> <span class="attr">poster=</span><span class="val">"thumb.jpg"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src=</span><span class="val">"lesson-2.mp4"</span> <span class="attr">type=</span><span class="val">"video/mp4"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src=</span><span class="val">"lesson-2.webm"</span> <span class="attr">type=</span><span class="val">"video/webm"</span><span class="tag">&gt;</span>
+  متصفحك لا يدعم تشغيل الفيديو.
+<span class="tag">&lt;/video&gt;</span></code></pre>
+            </div>
+
+            <h2>التحكم في الصوت &lt;audio&gt;</h2>
+            <p>بنفس السهولة، يمكنك إضافة ملفات صوتية (بودكاست، تنبيهات، أو خلفيات موسيقية). يدعم HTML5 صيغاً قوية مثل MP3 و WAV و OGG لضمان العمل على جميع المتصفحات.</p>
+
+            <div class="code-window">
+                <div class="code-header"><span>audio-player.html</span></div>
+                <pre><code><span class="tag">&lt;audio</span> <span class="attr">controls</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src=</span><span class="val">"podcast.mp3"</span> <span class="attr">type=</span><span class="val">"audio/mpeg"</span><span class="tag">&gt;</span>
+  متصفحك لا يدعم تشغيل الصوت.
+<span class="tag">&lt;/audio&gt;</span></code></pre>
+            </div>
+
+            <div class="pro-tip">
+                <strong>💡 نصيحة CODEVORTEX للأداء:</strong>
+                دائماً استخدم خاصية <code>preload="none"</code> إذا كان لديك فيديوهات كثيرة في الصفحة، لتجنب تحميلها جميعاً مرة واحدة وإبطاء الموقع.
+            </div>
+
+            <h2>لماذا نستخدم صيغاً متعددة (Source)؟</h2>
+            <p>ليست كل المتصفحات تدعم نفس الصيغ. لذا، من الممارسات الاحترافية توفير الفيديو بصيغة **MP4** (للتوافق الشامل) وصيغة **WebM** (للأداء العالي والحجم الصغير). المتصفح سيختار أوتوماتيكياً الصيغة التي يفهمها ويبدأ بتشغيلها.</p>
+
+            <div class="info-box">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">الخصائص الأساسية (Attributes):</h3>
+                <ul style="list-style: none; padding-right: 10px;">
+                    <li>• <b>Controls:</b> لإظهار أزرار التشغيل والتحكم.</li>
+                    <li>• <b>Autoplay:</b> للتشغيل التلقائي (يفضل مع Muted).</li>
+                    <li>• <b>Loop:</b> لتكرار المقطع بشكل مستمر.</li>
+                    <li>• <b>Poster:</b> لوضع صورة غلاف تظهر قبل تشغيل الفيديو.</li>
+                </ul>
+            </div>
+
+            <blockquote>
+                "الوسائط المتعددة هي التي تحول الكود الصامت إلى تجربة مستخدم تفاعلية ومبهرة."
+            </blockquote>
+        </article>
+        
+        <footer>
+            &copy; 2026 CODEVORTEX ACADEMY | MULTIMEDIA UNIT
+        </footer>
+    </main>
+
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>

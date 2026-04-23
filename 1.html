@@ -1,0 +1,166 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة HTML5 الاحترافية | CODEVORTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --dark: #0a0c10;
+            --card-bg: #161b22;
+            --text-gray: #8b949e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--dark); color: white; line-height: 1.7; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
+        
+        header { text-align: center; margin-bottom: 100px; }
+        header h1 { font-size: 3.5rem; font-weight: 900; color: var(--primary); }
+        header p { color: var(--text-gray); font-size: 1.2rem; }
+
+        /* Article Styling */
+        article { 
+            background: var(--card-bg); 
+            border-radius: 30px; 
+            padding: 50px; 
+            margin-bottom: 80px; 
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .article-meta { color: var(--primary); font-weight: bold; font-size: 0.9rem; margin-bottom: 15px; display: block; }
+        h2 { font-size: 2.2rem; margin-bottom: 25px; border-right: 5px solid var(--primary); padding-right: 20px; }
+        p { font-size: 1.1rem; color: #c9d1d9; margin-bottom: 25px; }
+
+        /* Code & Image Placeholder Styling */
+        .visual-aid {
+            background: #010409;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            border: 1px solid #30363d;
+            text-align: center;
+        }
+        .code-box {
+            background: #0d1117;
+            padding: 20px;
+            border-radius: 10px;
+            direction: ltr;
+            text-align: left;
+            font-family: monospace;
+            color: #79c0ff;
+            overflow-x: auto;
+        }
+        .tag { color: #ff7b72; }
+        .attr { color: #d2a8ff; }
+
+        footer { text-align: center; padding: 40px; color: var(--text-gray); border-top: 1px solid #1c2128; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>موسوعة الـ HTML5</h1>
+        <p>بواسطة CODEVORTEX - الطريق نحو احتراف الويب</p>
+    </header>
+
+    <article>
+        <span class="article-meta">الوحدة الأولى</span>
+        <h2>1. Semantic HTML (بنية الموقع الذكية)</h2>
+        <p>بدلاً من استخدام `div` لكل شيء، الـ HTML5 قدمت لنا وسوم تعبر عن محتواها. هذا لا يحسن شكل الكود فقط، بل يجعل موقعك يظهر في أوائل نتائج بحث جوجل (SEO).</p>
+        <div class="visual-aid">
+            <p style="color:var(--primary); margin-bottom:10px;"></p>
+            <div class="code-box">
+                <span class="tag">&lt;header&gt;</span>...<span class="tag">&lt;/header&gt;</span><br>
+                <span class="tag">&lt;main&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;article&gt;</span>المحتوى الأساسي<span class="tag">&lt;/article&gt;</span><br>
+                <span class="tag">&lt;/main&gt;</span>
+            </div>
+        </div>
+    </article>
+
+    <article>
+        <span class="article-meta">الوحدة الثانية</span>
+        <h2>2. Multimedia (الفيديو والصوت)</h2>
+        <p>وداعاً للإضافات الخارجية! يمكنك الآن تشغيل الفيديو والصوت مباشرة. الوسم `video` يدعم التحكم في التشغيل التلقائي والتحكم في الصوت بسهولة.</p>
+        <div class="visual-aid">
+             <p style="color:var(--primary); margin-bottom:10px;"></p>
+            <div class="code-box">
+                <span class="tag">&lt;video</span> <span class="attr">controls width=</span>"250"<span class="tag">&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;source</span> <span class="attr">src=</span>"vortex.mp4" <span class="attr">type=</span>"video/mp4"<span class="tag">&gt;</span><br>
+                <span class="tag">&lt;/video&gt;</span>
+            </div>
+        </div>
+    </article>
+
+    <article>
+        <span class="article-meta">الوحدة الثالثة</span>
+        <h2>3. Advanced Forms (النماذج الذكية)</h2>
+        <p>الـ HTML5 أضافت أنواعاً جديدة للـ Input مثل `date`, `color`, `email`, و `range`. هذه الأنواع توفر عليك كتابة أكواد جافا سكريبت طويلة للتحقق من البيانات.</p>
+        <div class="visual-aid">
+             <p style="color:var(--primary); margin-bottom:10px;"></p>
+            <div class="code-box">
+                <span class="tag">&lt;input</span> <span class="attr">type=</span>"date"<span class="tag">&gt;</span><br>
+                <span class="tag">&lt;input</span> <span class="attr">type=</span>"color"<span class="tag">&gt;</span>
+            </div>
+        </div>
+    </article>
+
+    <article>
+        <span class="article-meta">الوحدة الرابعة</span>
+        <h2>4. Canvas API (الرسم البرمجي)</h2>
+        <p>الـ Canvas هو مساحة بيضاء تمنحك القدرة على رسم الأشكال والرسوم المتحركة وحتى بناء الألعاب باستخدام الجافا سكريبت مباشرة داخل الـ HTML.</p>
+        <div class="visual-aid">
+            <p style="color:var(--primary); margin-bottom:10px;"></p>
+            <div class="code-box">
+                <span class="tag">&lt;canvas</span> <span class="attr">id=</span>"vortexCanvas" <span class="attr">width=</span>"200" <span class="attr">height=</span>"100"<span class="tag">&gt;&lt;/canvas&gt;</span>
+            </div>
+        </div>
+    </article>
+
+    <article>
+        <span class="article-meta">الوحدة الخامسة</span>
+        <h2>5. Web Storage (تخزين بيانات المتصفح)</h2>
+        <p>الآن يمكنك حفظ إعدادات المستخدم (مثل الوضع الليلي) مباشرة في المتصفح باستخدام `localStorage` ليبقى مخزناً حتى بعد إغلاق الصفحة.</p>
+        <div class="visual-aid">
+            <p style="color:var(--primary); margin-bottom:10px;"></p>
+        </div>
+    </article>
+
+    <article>
+        <span class="article-meta">الوحدة السادسة</span>
+        <h2>6. Geolocation (تحديد الموقع الجغرافي)</h2>
+        <p>باستخدام الـ Geolocation API، يمكنك طلب إذن من المستخدم لمعرفة موقعه الحالي لتقديم خدمات مخصصة مثل أقرب فرع لـ CODEVORTEX له.</p>
+    </article>
+
+    <article>
+        <span class="article-meta">الوحدة السابعة</span>
+        <h2>7. Drag and Drop (السحب والإفلات)</h2>
+        <p>هذه الميزة تسمح للمستخدمين بسحب العناصر من مكان لآخر داخل الصفحة، مما يجعل واجهة المستخدم أكثر تفاعلية وسهولة في الاستخدام.</p>
+    </article>
+
+    <article>
+        <span class="article-meta">الوحدة الثامنة</span>
+        <h2>8. SEO & Meta Tags (تحسين محركات البحث)</h2>
+        <p>الميتا تيج هي لغة التواصل بين موقعك ومحركات البحث. هي التي تحدد الصورة والعنوان الذي يظهر عند مشاركة رابط موقعك على الفيسبوك أو واتساب.</p>
+    </article>
+
+    <article>
+        <span class="article-meta">الوحدة التاسعة</span>
+        <h2>9. Accessibility (سهولة الوصول)</h2>
+        <p>جعل الموقع متاحاً للجميع بما في ذلك المكفوفين باستخدام وسوم `aria` ووصف الصور `alt` هو ليس فقط إحسان، بل هو معيار عالمي لجودة المواقع.</p>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 CODEVORTEX ACADEMY | جميع الحقوق محفوظة لموسوعة HTML5</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

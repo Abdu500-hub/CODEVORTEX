@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<div class="container">
+  <nav class="glass-nav">
+    <div class="logo">Vortex</div>
+    <div class="links">
+      <a href="#">Home</a>
+      <a href="#">Projects</a>
+    </div>
+  </nav>
+  <main class="hero-section">
+    <h1>التصميم أصبح كوداً</h1>
+    <p>تم استخراج الطبقات والألوان بدقة 99%</p>
+  </main>
+</div>
+
+<style>
+:root {
+  --primary: #00f2ff;
+  --bg: #05070a;
+}
+.container {
+  background: var(--bg);
+  color: white;
+  min-height: 100vh;
+  padding: 40px;
+}
+.glass-nav {
+  display: flex;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+</style>
+</body>
+</html>

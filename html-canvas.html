@@ -1,0 +1,207 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتقان الـ Canvas API | CODEVORTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #010204;
+            --accent: #00f2ff; /* سيان نيون قوي للرسم */
+            --card-bg: #0a0c10;
+            --text: #d1d1d1;
+            --canvas-glow: rgba(0, 242, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.8; overflow-x: hidden; }
+
+        /* Neon Progress Bar */
+        #scroll-progress { position: fixed; top: 0; width: 100%; height: 5px; background: rgba(255,255,255,0.02); z-index: 2000; }
+        #progress-bar { height: 100%; background: linear-gradient(to left, var(--accent), #7000ff); width: 0%; box-shadow: 0 0 15px var(--accent); }
+
+        /* Header Section - Futuristic Art Style */
+        .hero-article { 
+            height: 65vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(rgba(1, 2, 4, 0.9), rgba(1, 2, 4, 0.9)), 
+                        url('https://images.unsplash.com/photo-1557682257-2f9c37a3a5f3?q=80&w=1600') center/cover;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2); text-align: center; position: relative;
+        }
+        .hero-article::after {
+            content: ''; position: absolute; bottom: 0; width: 100%; height: 100px;
+            background: linear-gradient(to top, var(--bg), transparent);
+        }
+        .hero-article h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 900; color: #fff; text-shadow: 0 0 30px var(--accent); letter-spacing: -2px; }
+        .badge { background: rgba(0, 242, 255, 0.1); color: var(--accent); padding: 5px 25px; border-radius: 50px; font-weight: bold; margin-bottom: 20px; border: 1px solid var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+        /* Content Area */
+        .main-wrapper { max-width: 1000px; margin: -120px auto 100px; padding: 0 20px; position: relative; z-index: 10; }
+        .article-card { 
+            background: var(--card-bg); border-radius: 40px; padding: 70px; 
+            border: 1px solid rgba(255,255,255,0.03); box-shadow: 0 50px 100px rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px);
+        }
+
+        h2 { color: var(--accent); font-size: 2.5rem; margin: 50px 0 25px; font-weight: 800; display: flex; align-items: center; gap: 15px; }
+        h2::before { content: ''; width: 30px; height: 5px; background: #7000ff; border-radius: 10px; }
+        
+        p { font-size: 1.3rem; color: #b0b0b0; margin-bottom: 35px; text-align: justify; font-weight: 300; }
+
+        /* Live Canvas Demo Box */
+        .canvas-demo {
+            background: #000; border: 2px solid #1a1a1a; border-radius: 20px;
+            padding: 20px; margin: 50px 0; text-align: center;
+            box-shadow: 0 0 40px var(--canvas-glow), inset 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .canvas-demo::before {
+            content: 'LIVE DEMO'; position: absolute; top: -12px; right: 30px; 
+            background: #7000ff; color: #fff; padding: 2px 10px; font-size: 0.7rem; font-weight: bold; border-radius: 5px;
+        }
+        #vortexCanvas {
+            background: #050505; border-radius: 10px; border: 1px solid #222;
+            max-width: 100%;
+        }
+
+        /* Pro Code Window */
+        .code-window { background: #010409; border-radius: 20px; margin: 50px 0; border: 1px solid #1a1d24; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        .code-header { background: #11141a; padding: 15px 30px; font-family: monospace; font-size: 0.9rem; border-bottom: 1px solid #1a1d24; display: flex; justify-content: space-between; color: var(--accent); }
+        .dots { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        pre { padding: 40px; overflow-x: auto; font-family: 'Consolas', monospace; direction: ltr; color: #a5d6ff; font-size: 1.15rem; }
+        .tag { color: #ff7b72; }
+        .attr { color: #d2a8ff; }
+        .val { color: #79c0ff; }
+        .comment { color: #8b949e; }
+        .js-func { color: #d2a8ff; font-weight: bold; }
+
+        .painter-box { 
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.03), rgba(112, 0, 255, 0.03));
+            border-right: 5px solid #7000ff; padding: 35px; border-radius: 20px; margin: 50px 0; 
+        }
+
+        blockquote { font-size: 1.5rem; color: #fff; font-style: italic; margin: 50px 0; padding-right: 30px; border-right: 5px solid var(--accent); text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+
+        footer { text-align: center; padding: 80px 20px; color: #333; border-top: 1px solid #111; font-weight: bold; font-size: 0.9rem; letter-spacing: 1px; }
+
+        @media (max-width: 768px) { .article-card { padding: 40px 25px; } h1 { font-size: 2.8rem; } h2 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"><div id="progress-bar"></div></div>
+
+    <header class="hero-article">
+        <span class="badge">الوحدة الرابعة: HTML5 GRAPHICS</span>
+        <h1>Canvas API</h1>
+        <p style="color: var(--text); font-size: 1.4rem; font-weight: 300; margin-top: 15px;">الرسم والتحريك بالكود: حول متصفحك لاستوديو فني</p>
+    </header>
+
+    <main class="main-wrapper">
+        <article class="article-card">
+            <p>هل تخيلت يوماً أنك تستطيع رسم مستطيل، دائرة، أو حتى بناء لعبة كاملة داخل صفحة الويب باستخدام الكود فقط؟ وسم `&lt;canvas&gt;` في **HTML5** هو الإجابة. هو عبارة عن "لوحة رسم" بيضاء تمنحك الجافا سكريبت القدرة التامة على تلوين وتحريك كل بكسل فيها برمجياً، وهو ما نستخدمه في **CODEVORTEX** لخلق تأثيرات بصرية مبهرة.</p>
+
+            <h2>كيف يعمل الـ Canvas؟</h2>
+            <p>الـ Canvas بحد ذاته هو مجرد حاوية فارغة. السحر الحقيقي يحدث عندما نستخدم الجافا سكريبت للحصول على "سياق الرسم" (Rendering Context)، والذي يكون عادة ثنائي الأبعاد (2D). من خلال هذا السياق، نصل لمئات الدوال التي تمكننا من رسم الخطوط، الأشكال، النصوص، ودمج الصور.</p>
+
+            <div class="canvas-demo">
+                <canvas id="vortexCanvas" width="500" height="250"></canvas>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--accent); font-weight: bold;">[معاينة حية: رسم مستطيل ودائرة شعاعية لـ CODEVORTEX]</p>
+            </div>
+
+            <h2>خطوات الرسم الأساسية</h2>
+            <p>لكي تبدأ الرسم، عليك أولاً تحديد العنصر في الكود، ثم الحصول على السياق، وأخيراً البدء في التلوين والرسم كما في المثال التالي:</p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="dots">
+                        <div class="dot" style="background:#ff5f56"></div>
+                        <div class="dot" style="background:#ffbd2e"></div>
+                        <div class="dot" style="background:#27c93f"></div>
+                    </div>
+                    <span>vortex-draw.js</span>
+                </div>
+                <pre><code><span class="comment">// 1. الوصول لعنصر الـ Canvas</span>
+const canvas = document.<span class="js-func">getElementById</span>('vortexCanvas');
+<span class="comment">// 2. الحصول على سياق الرسم 2D</span>
+const ctx = canvas.<span class="js-func">getContext</span>('2d');
+
+<span class="comment">// 3. رسم مستطيل نيون (ملء)</span>
+ctx.fillStyle = '<span style="color:#00f2ff">#00f2ff</span>'; // لون السيان
+ctx.<span class="js-func">fillRect</span>(50, 50, 150, 100); // (x, y, width, height)
+
+<span class="comment">// 4. رسم دائرة شعاعية (تحديد)</span>
+ctx.strokeStyle = '<span style="color:#7000ff">#7000ff</span>'; // لون بنفسجي
+ctx.lineWidth = 5;
+ctx.<span class="js-func">beginPath</span>();
+ctx.<span class="js-func">arc</span>(350, 100, 50, 0, 2 * Math.PI); // (x, y, radius, startAngle, endAngle)
+ctx.<span class="js-func">stroke</span>();</code></pre>
+            </div>
+
+            <h2>لماذا يعتبر الـ Canvas ثورة؟</h2>
+            <p>قبل الـ Canvas، كانت الرسومات المتحركة تعتمد على صور متحركة (GIFs) ثقيلة أو ملفات Flash معقدة. الآن، يمكنك إنشاء رسومات بيانية تفاعلية (Charts)، ألعاب ويب خفيفة، وتأثيرات خلفية متحركة (Particle Effects) تعمل بسلاسة فائقة حتى على الهواتف الضعيفة، لأنها تعتمد على المعالج الرسومي (GPU) للمتصفح.</p>
+
+            <div class="painter-box">
+                <h3 style="color: #fff; margin-bottom: 15px;">الفرق بين Canvas و SVG:</h3>
+                <ul style="list-style: none; padding-right: 10px; color: #8b949e;">
+                    <li>• <b>Canvas:</b> يعتمد على البكسل (Raster)، ممتاز للألعاب والتحريك المعقد، يفقد جودته عند التكبير.</li>
+                    <li>• <b>SVG:</b> يعتمد على المتجهات (Vector)، ممتاز للشعارات والأيقونات، يحافظ على جودته تماماً عند أي تكبير.</li>
+                </ul>
+            </div>
+
+            <blockquote>
+                "في الـ Canvas، الكود هو فرشاتك، والشاشة هي لوحتك القماشية التي لا تعرف الحدود."
+            </blockquote>
+        </article>
+        
+        <footer>
+            &copy; 2026 CODEVORTEX ACADEMY | GRAPHICS & ANIMATION DIVISION
+        </footer>
+    </main>
+
+    <script>
+        // شريط التقدم النيون
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // تنفيذ كود الرسم الحي داخل الصفحة
+        (function() {
+            const canvas = document.getElementById('vortexCanvas');
+            if (canvas.getContext) {
+                const ctx = canvas.getContext('2d');
+                
+                // رسم خلفية داكنة خفيفة
+                ctx.fillStyle = '#050505';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // رسم مستطيل نيون (ملء) مع توهج
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = '#00f2ff';
+                ctx.fillStyle = '#00f2ff';
+                ctx.fillRect(80, 75, 150, 100);
+
+                // رسم دائرة نيون (تحديد) مع توهج
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = '#7000ff';
+                ctx.strokeStyle = '#7000ff';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.arc(380, 125, 60, 0, 2 * Math.PI);
+                ctx.stroke();
+                
+                // إضافة نص CODEVORTEX
+                ctx.shadowBlur = 5;
+                ctx.shadowColor = '#fff';
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 20px Cairo';
+                ctx.fillText('CODEVORTEX', 190, 230);
+            }
+        })();
+    </script>
+</body>
+</html>

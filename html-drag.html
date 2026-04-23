@@ -1,0 +1,156 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتقان الـ Drag & Drop | CODEVORTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #02040a;
+            --accent: #a020f0; /* بنفسجي تفاعلي */
+            --secondary: #00d4ff;
+            --card-bg: #0d1117;
+            --text: #c9d1d9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.8; }
+
+        /* Progress Bar */
+        #scroll-progress { position: fixed; top: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.05); z-index: 2000; }
+        #progress-bar { height: 100%; background: linear-gradient(to right, var(--accent), var(--secondary)); width: 0%; box-shadow: 0 0 15px var(--accent); }
+
+        /* Header Section */
+        .hero-article { 
+            height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(rgba(2, 4, 10, 0.8), rgba(2, 4, 10, 0.8)), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600') center/cover;
+            border-bottom: 2px solid var(--accent); text-align: center;
+        }
+        .hero-article h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; color: #fff; text-shadow: 0 0 30px var(--accent); }
+        .badge { background: var(--accent); color: #fff; padding: 5px 25px; border-radius: 50px; font-weight: bold; margin-bottom: 20px; box-shadow: 0 0 10px var(--accent); }
+
+        /* Content Area */
+        .main-wrapper { max-width: 900px; margin: -100px auto 100px; padding: 0 20px; }
+        .article-card { 
+            background: var(--card-bg); border-radius: 35px; padding: 60px; 
+            border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+        }
+
+        h2 { color: var(--secondary); font-size: 2.2rem; margin: 45px 0 25px; border-right: 5px solid var(--accent); padding-right: 15px; }
+        p { font-size: 1.25rem; color: #8b949e; margin-bottom: 30px; text-align: justify; }
+
+        /* Drag Visual Demo */
+        .drag-demo-box {
+            background: #010409; border: 2px dashed #30363d; border-radius: 20px;
+            padding: 40px; margin: 40px 0; display: flex; justify-content: space-around; align-items: center;
+        }
+        .draggable-item {
+            width: 100px; height: 100px; background: var(--accent); border-radius: 15px;
+            cursor: grab; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 20px rgba(160, 32, 240, 0.4); font-weight: bold; color: white;
+        }
+        .drop-zone {
+            width: 150px; height: 150px; border: 2px solid var(--secondary); 
+            border-radius: 20px; display: flex; align-items: center; justify-content: center;
+            color: var(--secondary); font-size: 0.8rem; text-align: center;
+        }
+
+        /* Code Window */
+        .code-window { background: #010409; border-radius: 15px; margin: 40px 0; border: 1px solid #30363d; overflow: hidden; }
+        .code-header { background: #161b22; padding: 12px 25px; font-family: monospace; font-size: 0.85rem; border-bottom: 1px solid #30363d; color: var(--secondary); }
+        pre { padding: 30px; overflow-x: auto; font-family: 'Consolas', monospace; direction: ltr; color: #79c0ff; font-size: 1.1rem; }
+        .keyword { color: #ff7b72; }
+        .attr { color: #d2a8ff; }
+
+        .step-box { background: rgba(0, 212, 255, 0.03); padding: 25px; border-radius: 20px; border-left: 4px solid var(--secondary); margin: 30px 0; }
+
+        footer { text-align: center; padding: 60px; color: #333; font-weight: bold; }
+
+        @media (max-width: 768px) { .article-card { padding: 30px; } .drag-demo-box { flex-direction: column; gap: 20px; } }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"><div id="progress-bar"></div></div>
+
+    <header class="hero-article">
+        <span class="badge">الوحدة السابعة: HTML5 INTERACTION</span>
+        <h1>Drag & Drop API</h1>
+        <p style="color: #8b949e; font-size: 1.3rem;">تحويل المواقع لواجهات تفاعلية حقيقية</p>
+    </header>
+
+    <main class="main-wrapper">
+        <article class="article-card">
+            <p>خاصية **Drag and Drop** هي الميزة التي تسمح للمستخدم بالنقر على عنصر، سحبه، ثم إفلاته في حاوية أخرى. في **CODEVORTEX**، نعتبر هذه الخاصية حجر الأساس في بناء واجهات المستخدم (UI) المتقدمة التي توفر تجربة بديهية وطبيعية للمتعلم.</p>
+
+            <h2>كيف تجعل العنصر قابلاً للسحب؟</h2>
+            <p>ببساطة شديدة، أي عنصر في HTML يمكن أن يصبح قابلاً للسحب بمجرد إضافة الخاصية <code>draggable="true"</code>. ولكن لجعل هذا السحب مفيداً، نحتاج لاستخدام الجافا سكريبت للتحكم في ما يحدث عند البدء وعند الإفلات.</p>
+
+            <div class="drag-demo-box">
+                <div class="draggable-item" draggable="true">اسحبني</div>
+                <div class="drop-zone">منطقة الإفلات</div>
+            </div>
+
+            <h2>الخطوات البرمجية الأربعة</h2>
+            <div class="step-box">
+                <p><strong>1. OnDragStart:</strong> تحديد البيانات التي نريد نقلها عند بدء السحب.</p>
+                <p><strong>2. OnDragOver:</strong> منع المتصفح من تعطيل الإفلات (بشكل افتراضي المتصفح يمنع الإفلات).</p>
+                <p><strong>3. OnDrop:</strong> تنفيذ الأكشن المطلوب عند ترك العنصر داخل المنطقة.</p>
+            </div>
+
+            <h2>مثال الكود الأساسي</h2>
+            <div class="code-window">
+                <div class="code-header">index.html & script.js</div>
+                <pre><code><span class="comment">&lt;!-- العنصر القابل للسحب --&gt;</span>
+<span class="keyword">&lt;div</span> <span class="attr">id=</span>"drag1" <span class="attr">draggable=</span>"true" <span class="attr">ondragstart=</span>"drag(event)"<span class="keyword">&gt;</span><span class="keyword">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- منطقة الإفلات --&gt;</span>
+<span class="keyword">&lt;div</span> <span class="attr">id=</span>"div1" <span class="attr">ondrop=</span>"drop(event)" <span class="attr">ondragover=</span>"allowDrop(event)"<span class="keyword">&gt;</span><span class="keyword">&lt;/div&gt;</span>
+
+<span class="keyword">function</span> <span style="color:#d2a8ff">drag</span>(ev) {
+  ev.dataTransfer.<span style="color:#d2a8ff">setData</span>("text", ev.target.id);
+}
+
+<span class="keyword">function</span> <span style="color:#d2a8ff">drop</span>(ev) {
+  ev.<span style="color:#d2a8ff">preventDefault</span>();
+  <span class="keyword">var</span> data = ev.dataTransfer.<span style="color:#d2a8ff">getData</span>("text");
+  ev.target.<span style="color:#d2a8ff">appendChild</span>(document.<span style="color:#d2a8ff">getElementById</span>(data));
+}</code></pre>
+            </div>
+
+            <h2>أحداث السحب (Drag Events) بالتفصيل</h2>
+            <p>هناك قائمة من الأحداث التي يمكنك استغلالها لتغيير شكل العنصر أثناء حركته:</p>
+            <ul style="list-style: none; padding-right: 15px;">
+                <li>• <b style="color:var(--accent)">dragstart:</b> يحدث عند بدء سحب العنصر.</li>
+                <li>• <b style="color:var(--accent)">dragenter:</b> يحدث عندما يدخل العنصر المسحوب حدود منطقة الإفلات.</li>
+                <li>• <b style="color:var(--accent)">dragleave:</b> يحدث عندما يخرج العنصر من منطقة الإفلات.</li>
+                <li>• <b style="color:var(--accent)">dragend:</b> يحدث عند انتهاء عملية السحب بالكامل.</li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800" alt="UI/UX Interaction Design" style="width:100%; border-radius:20px; border: 1px solid var(--secondary);">
+                <p style="color: var(--accent); margin-top: 10px; font-weight: bold;">[تصميم واجهات السحب والإفلات في أنظمة IBDA TEAM]</p>
+            </div>
+
+            <blockquote>
+                "السحب والإفلات ليس مجرد حركة، بل هو جسر يربط بين نية المستخدم وفعل النظام."
+            </blockquote>
+        </article>
+        
+        <footer>
+            &copy; 2026 CODEVORTEX ACADEMY | INTERACTIVE WEB UNIT
+        </footer>
+    </main>
+
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>

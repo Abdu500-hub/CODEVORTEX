@@ -1,0 +1,143 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحديد الموقع الجغرافي | CODEVORTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #02040a;
+            --accent: #00ff88; /* أخضر رادار */
+            --secondary: #00d4ff;
+            --card-bg: #0d1117;
+            --text: #c9d1d9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.8; }
+
+        /* Progress Bar */
+        #scroll-progress { position: fixed; top: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.05); z-index: 2000; }
+        #progress-bar { height: 100%; background: linear-gradient(to right, var(--accent), var(--secondary)); width: 0%; box-shadow: 0 0 15px var(--accent); }
+
+        /* Header Section */
+        .hero-article { 
+            height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(rgba(2, 4, 10, 0.8), rgba(2, 4, 10, 0.8)), 
+                        url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1600') center/cover;
+            border-bottom: 2px solid var(--accent); text-align: center;
+        }
+        .hero-article h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; color: #fff; text-shadow: 0 0 30px var(--accent); }
+        .badge { border: 1px solid var(--accent); color: var(--accent); padding: 5px 25px; border-radius: 50px; font-weight: bold; margin-bottom: 20px; box-shadow: 0 0 10px var(--accent); }
+
+        /* Content Area */
+        .main-wrapper { max-width: 900px; margin: -100px auto 100px; padding: 0 20px; }
+        .article-card { 
+            background: var(--card-bg); border-radius: 35px; padding: 60px; 
+            border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+        }
+
+        h2 { color: var(--accent); font-size: 2.2rem; margin: 45px 0 25px; border-right: 5px solid var(--accent); padding-right: 15px; }
+        p { font-size: 1.25rem; color: #8b949e; margin-bottom: 30px; text-align: justify; }
+
+        /* Map Visual */
+        .map-visual {
+            background: #010409; border: 1px solid #30363d; border-radius: 20px;
+            padding: 20px; margin: 40px 0; text-align: center; position: relative; overflow: hidden;
+        }
+        .map-visual img { width: 100%; border-radius: 15px; opacity: 0.7; transition: 0.5s; }
+        .map-visual:hover img { opacity: 1; transform: scale(1.02); }
+
+        /* Code Window */
+        .code-window { background: #010409; border-radius: 15px; margin: 40px 0; border: 1px solid #30363d; overflow: hidden; }
+        .code-header { background: #161b22; padding: 12px 25px; font-family: monospace; font-size: 0.85rem; border-bottom: 1px solid #30363d; display: flex; justify-content: space-between; color: var(--accent); }
+        pre { padding: 30px; overflow-x: auto; font-family: 'Consolas', monospace; direction: ltr; color: #79c0ff; font-size: 1.1rem; }
+        .keyword { color: #ff7b72; }
+        .func { color: #d2a8ff; }
+
+        .permission-box { 
+            background: rgba(0, 255, 136, 0.05); border-radius: 20px; padding: 30px; 
+            border: 1px solid rgba(0, 255, 136, 0.2); margin: 40px 0;
+        }
+
+        footer { text-align: center; padding: 60px; color: #333; font-weight: bold; }
+
+        @media (max-width: 768px) { .article-card { padding: 30px; } }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"><div id="progress-bar"></div></div>
+
+    <header class="hero-article">
+        <span class="badge">الوحدة السادسة: HTML5 GEOLOCATION</span>
+        <h1>Geolocation API</h1>
+        <p style="color: #8b949e; font-size: 1.3rem;">ربط الكود بالواقع: تتبع المواقع باحترافية</p>
+    </header>
+
+    <main class="main-wrapper">
+        <article class="article-card">
+            <p>هل سألت نفسك يوماً كيف يعرف "خرائط جوجل" موقعك بدقة بمجرد فتح المتصفح؟ السر يكمن في **Geolocation API**. هذه الميزة في **CODEVORTEX** تسمح للمتصفح بالوصول إلى إحداثيات المستخدم (خط الطول وخط العرض) لتقديم تجربة مخصصة تماماً بناءً على مكانه الحقيقي.</p>
+
+            <h2>الخصوصية أولاً (Privacy Policy)</h2>
+            <p>لأن موقع المستخدم بيانات حساسة، فإن الـ HTML5 يفرض قانوناً صارماً: لا يمكن للموقع الحصول على الموقع إلا إذا وافق المستخدم صراحةً عبر رسالة منبثقة (Pop-up). إذا رفض المستخدم، لن يتمكن الكود من العمل، وهذا ما يضمن أمان المتابعين في **IBDA TEAM**.</p>
+
+            <div class="map-visual">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800" alt="World Map Tech">
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--accent); font-weight: 900; font-size: 1.5rem; text-shadow: 0 0 20px #000;">
+                    LOCATING...
+                </div>
+            </div>
+
+            <h2>كيف نكتب كود تحديد الموقع؟</h2>
+            <p>الأمر أبسط مما تتخيل. نستخدم الكائن <code>navigator.geolocation</code> لاستدعاء دالة الحصول على الموقع الحالي. إليك المثال التطبيقي:</p>
+
+            <div class="code-window">
+                <div class="code-header"><span>vortex-geo.js</span><span>Positioning</span></div>
+                <pre><code><span class="keyword">function</span> <span class="func">getLocation</span>() {
+  <span class="keyword">if</span> (navigator.geolocation) {
+    navigator.geolocation.<span class="func">getCurrentPosition</span>(showPosition);
+  } <span class="keyword">else</span> {
+    alert(<span style="color:#a5d6ff">"متصفحك لا يدعم تحديد الموقع"</span>);
+  }
+}
+
+<span class="keyword">function</span> <span class="func">showPosition</span>(position) {
+  console.<span class="func">log</span>(<span style="color:#a5d6ff">"خط العرض: "</span> + position.coords.latitude);
+  console.<span class="func">log</span>(<span style="color:#a5d6ff">"خط الطول: "</span> + position.coords.longitude);
+}</code></pre>
+            </div>
+
+            <h2>استخدامات احترافية للـ Geolocation</h2>
+            <div class="permission-box">
+                <ul style="list-style: none; padding-right: 10px;">
+                    <li>• <b>تخصيص المحتوى:</b> إظهار الأخبار أو الطقس الخاص بمدينة المستخدم فوراً.</li>
+                    <li>• <b>خدمات التوصيل:</b> تحديد نقطة استلام الطلبات بدقة متناهية.</li>
+                    <li>• <b>الأمان:</b> رصد محاولات تسجيل الدخول من أماكن غير معتادة لحماية الحسابات.</li>
+                </ul>
+            </div>
+
+            <h2>ميزة التتبع المستمر (Watch Position)</h2>
+            <p>أحياناً نحتاج لتتبع المستخدم وهو يتحرك (مثل تطبيقات الجري أو القيادة). هنا نستخدم دالة <code>watchPosition()</code> التي تقوم بتحديث الإحداثيات تلقائياً كلما تحرك المستخدم لمسافة معينة، مما يجعلك تبني تطبيق خرائط متكامل داخل موقعك.</p>
+
+            <blockquote>
+                "بمجرد أن يمنحك المستخدم الإذن، يصبح موقعك بوابة تفاعلية تربط العالم الرقمي بالعالم الحقيقي."
+            </blockquote>
+        </article>
+        
+        <footer>
+            &copy; 2026 CODEVORTEX ACADEMY | GEOLOCATION SERVICES
+        </footer>
+    </main>
+
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>

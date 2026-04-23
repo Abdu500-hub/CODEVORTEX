@@ -1,0 +1,195 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Canva Edition | محرر الشهادات الذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@700&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg: #0b0d11; --panel: #161b22; --accent: #00f2ff; --text: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }
+
+        /* الجانب الأيمن - لوحة التحكم */
+        .sidebar { width: 380px; background: var(--panel); padding: 20px; border-left: 1px solid #30363d; overflow-y: auto; }
+        .section-title { font-size: 0.9rem; color: var(--accent); margin: 20px 0 10px; border-bottom: 1px solid #30363d; padding-bottom: 5px; font-weight: 900; }
+        
+        input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: white; margin-bottom: 15px; outline: none; }
+        
+        .btn-del { background: #ff4444; color: white; border: none; padding: 8px; border-radius: 5px; cursor: pointer; width: 100%; display: none; margin-bottom: 15px; }
+
+        /* شبكة الثيمات */
+        .templates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+        .template-opt { padding: 8px; border: 2px solid #30363d; border-radius: 5px; cursor: pointer; text-align: center; font-size: 0.7rem; background: #010409; white-space: nowrap; overflow: hidden; }
+        .template-opt.active { border-color: var(--accent); background: rgba(0, 242, 255, 0.1); }
+
+        /* منطقة المعاينة */
+        .preview-pane { flex: 1; display: flex; align-items: center; justify-content: center; background: #000; padding: 20px; overflow: auto; }
+
+        /* حاوية الشهادة */
+        #cert-capture { width: 800px; height: 565px; background: white; color: #1a1a1a; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(0,0,0,0.5); }
+        
+        /* الصورة القابلة للتحريك (Resizable & Draggable) */
+        .resizable {
+            position: absolute; top: 50px; left: 350px; width: 100px; cursor: move; z-index: 100;
+            border: 1px dashed transparent;
+        }
+        .resizable:hover { border-color: var(--accent); }
+        .resizable img { width: 100%; height: auto; display: block; -webkit-user-drag: none; }
+        
+        /* مقابض التحكم في الزوايا */
+        .resizer { width: 10px; height: 10px; background: var(--accent); position: absolute; right: -5px; bottom: -5px; cursor: nwse-resize; display: none; }
+        .resizable:hover .resizer { display: block; }
+
+        .cert-content { text-align: center; width: 100%; padding: 40px; }
+        .student-name { font-size: 4rem; margin: 10px 0; font-family: 'Amiri', serif; }
+
+        /* --- 15 ثيم احترافي --- */
+        .t1 { background: #05070a !important; color: #fff !important; border: 15px solid #161b22; } /* Vortex */
+        .t2 { background: #fffcf5 !important; border: 15px double #d4af37; } /* Royal */
+        .t3 { background: #ffffff !important; border-left: 50px solid #1a1a1a; } /* Modern */
+        .t4 { background: linear-gradient(135deg, #12002f, #2a0066) !important; color: #bb86fc !important; } /* Cosmic */
+        .t5 { background: #001a14 !important; color: #00ffcc !important; border: 10px solid #002e25; } /* Emerald */
+        .t6 { background: #f0f4f8 !important; border-top: 20px solid #243b53; } /* Corp */
+        .t7 { background: #e0f7fa !important; border: 10px solid #4dd0e1; } /* Snow */
+        .t8 { background: #fff3e0 !important; color: #e65100 !important; } /* Desert */
+        .t9 { background: #fafafa !important; border: 2px solid #ddd; } /* Marble */
+        .t10 { background: #000 !important; color: #f00 !important; border: 2px solid #333; } /* Inferno */
+        .t11 { background: linear-gradient(to bottom, #1a2a6c, #b21f1f, #fdbb2d) !important; color: #fff !important; } /* Sunset */
+        .t12 { background: #134e5e !important; color: #71b280 !important; } /* Ocean */
+        .t13 { background: #232526 !important; color: #abacae !important; border: 20px solid #414345; } /* Charcoal */
+        .t14 { background: #ffefba !important; color: #4b6cb7 !important; } /* Parchment */
+        .t15 { background: #8e2de2 !important; color: #fff !important; } /* Cyber */
+
+        .footer-area { display: flex; justify-content: space-between; width: 100%; margin-top: 30px; padding: 0 60px; }
+        .sig-box { border-top: 1px solid currentColor; width: 160px; padding-top: 5px; font-size: 0.85rem; }
+
+        .btn-main { width: 100%; padding: 15px; background: var(--accent); border: none; color: #000; font-weight: 900; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 style="color:var(--accent); text-align:center;">Vortex Canva Pro</h2>
+        
+
+        <div class="section-title">إعدادات الصورة (يدوي)</div>
+        <input type="file" id="fileIn" accept="image/*">
+        <button id="delBtn" class="btn-del" onclick="deleteImg()">حذف الصورة 🗑️</button>
+
+        <div class="section-title">النصوص</div>
+        <label>إهداء من (أ/):</label>
+        <input type="text" id="giftIn" value="">
+        
+        <label>اسم الطالب:</label>
+        <input type="text" id="nameIn" placeholder="اسم الطالب">
+        
+        <label>نص التقدير:</label>
+        <textarea id="descIn" rows="2">لاجتيازه دورة تطوير المواقع الاحترافية بنجاح</textarea>
+
+        <label>المسؤول / التوقيع:</label>
+        <input type="text" id="signIn" value="أ/">
+
+        <label>تاريخ الشهادة:</label>
+        <input type="text" id="dateIn" value="23 / 04 / 2026">
+
+        <div class="section-title">الـ 15 ثيم الاحترافي</div>
+        <div class="templates-grid" id="themeGrid"></div>
+
+        <button class="btn-main" onclick="saveAsPng()" style="margin-top:20px;">حفظ الشهادة PNG</button>
+    </aside>
+
+    <main class="preview-pane">
+        <div id="cert-capture" class="t1">
+            <div id="drag-box" class="resizable">
+                <img id="preview-img" src="" style="display:none;">
+                <div class="resizer" id="resize-handle"></div>
+            </div>
+
+            <div class="cert-content">
+                <p id="txt-gift">أ /</p>
+                <h1 id="txt-title" style="font-size: 3rem; margin: 15px 0;">شهادة تقدير</h1>
+                <p id="txt-grant">تمنح هذه الشهادة بكل فخر للمبدع:</p>
+                <h2 id="out-name" class="student-name">اسم الطالب</h2>
+                <p id="out-desc">لاجتيازه دورة تطوير المواقع الاحترافية بنجاح</p>
+                
+                <div class="footer-area">
+                    <div class="sig-box"><span id="lbl-sig">توقيع الإدارة</span><br><strong id="out-sign">أ/</strong></div>
+                    <div class="sig-box"><span id="lbl-date">تاريخ الإصدار</span><br><strong id="out-date">23 / 04 / 2026</strong></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // توليد الـ 15 ثيم
+        const themes = ["Vortex", "Royal", "Modern", "Cosmic", "Emerald", "Corp", "Snow", "Desert", "Marble", "Inferno", "Sunset", "Ocean", "Charcoal", "Parchment", "Cyber"];
+        const grid = document.getElementById('themeGrid');
+        themes.forEach((t, i) => {
+            const d = document.createElement('div');
+            d.className = `template-opt ${i===0?'active':''}`;
+            d.innerText = t;
+            d.onclick = () => {
+                document.getElementById('cert-capture').className = `t${i+1}`;
+                document.querySelectorAll('.template-opt').forEach(o => o.classList.remove('active'));
+                d.classList.add('active');
+            };
+            grid.appendChild(d);
+        });
+
+        // ربط النصوص (التاريخ والنصوص الأخرى)
+        const sync = (idIn, idOut) => document.getElementById(idIn).oninput = e => document.getElementById(idOut).innerText = e.target.value;
+        sync('giftIn', 'txt-gift');
+        sync('nameIn', 'out-name');
+        sync('descIn', 'out-desc');
+        sync('signIn', 'out-sign');
+        sync('dateIn', 'out-date');
+
+        // رفع وحذف الصورة
+        document.getElementById('fileIn').onchange = e => {
+            const r = new FileReader();
+            r.onload = () => {
+                const img = document.getElementById('preview-img');
+                img.src = r.result; img.style.display = 'block';
+                document.getElementById('delBtn').style.display = 'block';
+            };
+            r.readAsDataURL(e.target.files[0]);
+        };
+        function deleteImg() {
+            document.getElementById('preview-img').src = "";
+            document.getElementById('preview-img').style.display = "none";
+            document.getElementById('delBtn').style.display = "none";
+        }
+
+        // --- نظام السحب والتحجيم (CANVA MODE) ---
+        const dragBox = document.getElementById('drag-box');
+        const resizer = document.getElementById('resize-handle');
+        let isDragging = false, isResizing = false;
+
+        dragBox.onmousedown = e => { if(e.target !== resizer) isDragging = true; };
+        resizer.onmousedown = e => { isResizing = true; e.stopPropagation(); e.preventDefault(); };
+
+        window.onmousemove = e => {
+            if (isDragging) {
+                const rect = document.getElementById('cert-capture').getBoundingClientRect();
+                dragBox.style.left = (e.clientX - rect.left - dragBox.offsetWidth / 2) + 'px';
+                dragBox.style.top = (e.clientY - rect.top - dragBox.offsetHeight / 2) + 'px';
+            }
+            if (isResizing) {
+                const newWidth = e.clientX - dragBox.getBoundingClientRect().left;
+                if (newWidth > 30) dragBox.style.width = newWidth + 'px';
+            }
+        };
+        window.onmouseup = () => { isDragging = false; isResizing = false; };
+
+        function saveAsPng() {
+            html2canvas(document.getElementById('cert-capture'), { scale: 3 }).then(c => {
+                const l = document.createElement('a'); l.download = 'Vortex-Canva.png';
+                l.href = c.toDataURL(); l.click();
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صاروخ السرعة | CODEVORTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #05070a;
+            --vortex-green: #27c93f; /* أخضر السرعة */
+            --vortex-blue: #00d4ff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --text-primary: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { 
+            background: var(--bg-dark); 
+            color: var(--text-primary); 
+            line-height: 1.8; 
+            overflow-x: hidden;
+        }
+
+        /* Speed Loader Progress */
+        #speed-progress { position: fixed; top: 0; width: 100%; height: 6px; background: rgba(0,0,0,0.5); z-index: 2000; }
+        #speed-bar { height: 100%; background: linear-gradient(90deg, var(--vortex-green), var(--vortex-blue)); width: 0%; box-shadow: 0 0 20px var(--vortex-green); transition: width 0.1s; }
+
+        nav { 
+            position: fixed; top: 0; width: 100%; padding: 20px 8%; 
+            background: rgba(5, 7, 10, 0.8); backdrop-filter: blur(15px); 
+            display: flex; justify-content: space-between; border-bottom: 1px solid rgba(39, 201, 63, 0.2); z-index: 1000; 
+        }
+        .logo { font-weight: 900; font-size: 1.8rem; text-decoration: none; color: #fff; }
+        .logo span { color: var(--vortex-green); }
+
+        /* Speed Hero Section */
+        .hero-speed { 
+            height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            text-align: center; background: radial-gradient(circle at center, rgba(39, 201, 63, 0.1) 0%, transparent 70%);
+        }
+        .speed-gauge { 
+            width: 80px; height: 80px; border: 4px solid var(--vortex-green); border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+            box-shadow: 0 0 20px var(--vortex-green); animation: pulse 2s infinite;
+        }
+        h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; }
+
+        .container { max-width: 1000px; margin: -100px auto 100px; padding: 0 20px; }
+        
+        .article-content { 
+            background: var(--glass-bg); border: 1px solid rgba(255,255,255,0.05); 
+            border-radius: 35px; padding: 60px; backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        h2 { color: var(--vortex-green); font-size: 2.2rem; margin: 50px 0 25px; display: flex; align-items: center; gap: 15px; }
+        h2::before { content: '⚡'; font-size: 1.5rem; }
+
+        p { font-size: 1.25rem; color: #a0a0a0; margin-bottom: 30px; }
+
+        /* Performance Code Window */
+        .perf-code { 
+            background: #0d1117; border-radius: 20px; margin: 40px 0; 
+            border: 1px solid #30363d; overflow: hidden;
+        }
+        .perf-header { background: #161b22; padding: 15px 25px; font-family: monospace; font-size: 0.9rem; color: var(--vortex-green); border-bottom: 1px solid #30363d; }
+        pre { padding: 30px; overflow-x: auto; font-family: 'Consolas', monospace; direction: ltr; font-size: 1.1rem; color: #79c0ff; }
+
+        .optimization-tip { 
+            background: rgba(39, 201, 63, 0.05); border-right: 5px solid var(--vortex-green);
+            padding: 30px; border-radius: 10px; margin: 40px 0;
+        }
+
+        footer { text-align: center; padding: 60px; color: #444; font-weight: bold; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 768px) { .article-content { padding: 30px; } h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+    <div id="speed-progress"><div id="speed-bar"></div></div>
+
+    <nav>
+        <a href="index.html" class="logo">CODE<span>VORTEX</span></a>
+        <div style="color: var(--vortex-green); font-weight: bold;">ENGINE OPTIMIZATION</div>
+    </nav>
+
+    <header class="hero-speed">
+        <div class="speed-gauge">120+</div>
+        <h1>كود بسرعة البرق</h1>
+        <p style="color: var(--vortex-blue); margin-top: 10px; font-weight: bold;">دليل CODEVORTEX لضغط الأداء لأقصى درجة</p>
+    </header>
+
+    <main class="container">
+        <article class="article-content">
+            <p>في عالم الويب الحديث، "الثانية الواحدة" هي دهر كامل. إذا استغرق تحميل موقعك أو تنفيذ الكود الخاص بك وقتاً طويلاً، فسيفقد المستخدم اهتمامه فوراً. زيادة السرعة ليست مجرد تحسين، بل هي فن تحويل الأكواد الثقيلة إلى سكربتات رشيقة وفائقة السرعة.</p>
+
+            <h2>تحسين العمليات المتكررة (Loops Optimization)</h2>
+            <p>عند التعامل مع آلاف البيانات، يصبح اختيار نوع الـ Loop وكيفية تنفيذه أمراً مصيرياً. تجنب القيام بعمليات ثقيلة أو الوصول للـ DOM داخل الـ Loops؛ قم بحساب القيم خارجها أولاً ثم استخدمها بالداخل.</p>
+
+            <div class="perf-code">
+                <div class="perf-header">optimization_test.js</div>
+                <pre><code>// ❌ كود بطيء (يصل للـ DOM في كل دورة)
+for (let i = 0; i < items.length; i++) {
+    document.getElementById('list').innerHTML += items[i];
+}
+
+// ✅ كود سريع (يجمع البيانات ثم يحدث الـ DOM مرة واحدة)
+let content = "";
+for (let i = 0; i < items.length; i++) {
+    content += items[i];
+}
+document.getElementById('list').innerHTML = content;</code></pre>
+            </div>
+
+            <h2>تقنية الـ Debouncing والـ Throttling</h2>
+            <p>تخيل لو أنك تنفذ دالة بحث في كل مرة يضغط فيها المستخدم على حرف! هذا سيقتل الأداء. استخدام الـ Debouncing يجعل الدالة تنتظر حتى يتوقف المستخدم عن الكتابة للحظات قبل التنفيذ، مما يوفر مئات العمليات غير الضرورية على المعالج.</p>
+
+            <div class="optimization-tip">
+                <strong>💡 نصيحة CODEVORTEX:</strong> دائماً استخدم أدوات مثل Lighthouse في متصفح Chrome لقياس أداء موقعك ومعرفة النقاط التي تبطئ الكود.
+            </div>
+
+            <h2>استخدام الـ Lazy Loading</h2>
+            <p>لماذا تقوم بتحميل كل الصور والسكربتات بمجرد دخول المستخدم للموقع؟ تقنية الـ Lazy Loading تضمن عدم تحميل أي عنصر إلا عندما يصل إليه المستخدم بالفعل أثناء التمرير. هذا يقلل من وقت التحميل الأولي (First Contentful Paint) بشكل مذهل.</p>
+
+            <div class="perf-code">
+                <div class="perf-header">performance_pro.js</div>
+                <pre><code>// استخدام الـ Dynamic Import لتحميل السكربت عند الحاجة فقط
+document.getElementById('loadBtn').addEventListener('click', async () => {
+    const module = await import('./heavy-module.js');
+    module.runProcess();
+});</code></pre>
+            </div>
+
+            <blockquote>
+                "الكود الأسرع هو الكود الذي لا يحتاج المتصفح لتنفيذه من الأساس."
+            </blockquote>
+
+            <h2>الخاتمة: رحلتك مع CODEVORTEX</h2>
+            <p>بهذا المقال نكون قد أكملنا موسوعة الاحتراف. تذكر أن المبرمج الحقيقي هو من يوازن بين الجمال البرمجي، الأمان المطلق، والسرعة الفائقة. استمر في التطوير، واجعل كودك دائماً يحمل بصمة التميز.</p>
+        </article>
+
+        <footer>
+            &copy; 2026 CODEVORTEX ACADEMY | OPTIMIZED FOR SPEED
+        </footer>
+    </main>
+
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("speed-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>

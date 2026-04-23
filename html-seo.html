@@ -1,0 +1,148 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسرار الـ SEO و Meta Tags | CODEVORTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #02040a;
+            --accent: #ffcc00; /* ذهبي للنجاح والترتيب الأول */
+            --secondary: #00d4ff;
+            --card-bg: #0d1117;
+            --text: #c9d1d9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.8; }
+
+        /* Progress Bar */
+        #scroll-progress { position: fixed; top: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.05); z-index: 2000; }
+        #progress-bar { height: 100%; background: linear-gradient(to right, var(--accent), var(--secondary)); width: 0%; box-shadow: 0 0 15px var(--accent); }
+
+        /* Header Section */
+        .hero-article { 
+            height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(rgba(2, 4, 10, 0.8), rgba(2, 4, 10, 0.8)), 
+                        url('https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?q=80&w=1600') center/cover;
+            border-bottom: 2px solid var(--accent); text-align: center;
+        }
+        .hero-article h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: #fff; text-shadow: 0 0 30px var(--accent); }
+        .badge { border: 1px solid var(--accent); color: var(--accent); padding: 5px 25px; border-radius: 50px; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+
+        /* Content Area */
+        .main-wrapper { max-width: 900px; margin: -100px auto 100px; padding: 0 20px; }
+        .article-card { 
+            background: var(--card-bg); border-radius: 35px; padding: 60px; 
+            border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+        }
+
+        h2 { color: var(--accent); font-size: 2.2rem; margin: 45px 0 25px; border-right: 5px solid var(--accent); padding-right: 15px; }
+        p { font-size: 1.25rem; color: #8b949e; margin-bottom: 30px; text-align: justify; }
+
+        /* SEO Preview Box */
+        .seo-preview {
+            background: #fff; border-radius: 12px; padding: 20px; margin: 40px 0;
+            color: #1a0dab; font-family: arial, sans-serif; text-align: right;
+            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.1);
+        }
+        .seo-link { font-size: 20px; text-decoration: none; display: block; margin-bottom: 5px; }
+        .seo-url { color: #006621; font-size: 14px; margin-bottom: 5px; display: block; }
+        .seo-desc { color: #545454; font-size: 14px; line-height: 1.4; }
+
+        /* Code Window */
+        .code-window { background: #010409; border-radius: 15px; margin: 40px 0; border: 1px solid #30363d; overflow: hidden; }
+        .code-header { background: #161b22; padding: 12px 25px; font-family: monospace; font-size: 0.85rem; border-bottom: 1px solid #30363d; color: var(--accent); }
+        pre { padding: 30px; overflow-x: auto; font-family: 'Consolas', monospace; direction: ltr; color: #79c0ff; font-size: 1rem; }
+        .tag { color: #ff7b72; }
+        .attr { color: #d2a8ff; }
+        .val { color: #a5d6ff; }
+
+        .check-list { background: rgba(255, 204, 0, 0.05); padding: 30px; border-radius: 20px; margin: 40px 0; }
+        .check-list li { margin-bottom: 15px; list-style: none; position: relative; padding-right: 30px; }
+        .check-list li::before { content: '✓'; position: absolute; right: 0; color: var(--accent); font-weight: bold; }
+
+        footer { text-align: center; padding: 60px; color: #333; font-weight: bold; }
+
+        @media (max-width: 768px) { .article-card { padding: 30px; } }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"><div id="progress-bar"></div></div>
+
+    <header class="hero-article">
+        <span class="badge">الوحدة الثامنة: HTML5 OPTIMIZATION</span>
+        <h1>SEO & Meta Tags</h1>
+        <p style="color: #8b949e; font-size: 1.3rem;">اجعل موقعك يتحدث لغة محركات البحث</p>
+    </header>
+
+    <main class="main-wrapper">
+        <article class="article-card">
+            <p>أنت لا تبني موقعاً لنفسك فقط، بل تبنيه للعالم. ولكن كيف يجدك العالم وسط ملايين المواقع؟ هنا يأتي دور **SEO (Search Engine Optimization)**. في **CODEVORTEX**، نؤمن أن الكود الجميل لا يكفي؛ يجب أن يكون الكود "مرئياً" لجوجل عبر وسوم الـ **Meta** الذكية.</p>
+
+            <h2>ما هي الـ Meta Tags؟</h2>
+            <p>هي وسوم توضع داخل منطقة الـ <code>&lt;head&gt;</code> في صفحتك. هي لا تظهر للمستخدم العادي، لكنها بمثابة "بطاقة الهوية" التي يقرأها روبوت جوجل ليفهم موضوع موقعك، من هو الكاتب، وما هي الصورة التي يجب إظهارها عند مشاركة الرابط على فيسبوك.</p>
+
+            <h2>كيف يظهر موقعك في نتائج البحث؟</h2>
+            <div class="seo-preview">
+                <a href="#" class="seo-link">تعلم البرمجيات مجاناً مع إبداع تيم - IBDA TEAM</a>
+                <span class="seo-url">https://ibda-team.com/learn-html</span>
+                <p class="seo-desc">اكتشف أقوى الدورات المجانية في تطوير الويب. ابدأ رحلتك الآن في CODEVORTEX وتعلم HTML5 و CSS3 باحترافية من الصفر...</p>
+            </div>
+
+            <h2>هيكل الـ Meta Tags الاحترافي</h2>
+            <div class="code-window">
+                <div class="code-header"><span>head-seo.html</span></div>
+                <pre><code><span class="tag">&lt;head&gt;</span>
+  <span class="comment">&lt;!-- العنوان الأساسي --&gt;</span>
+  <span class="tag">&lt;title&gt;</span>كورس HTML5 الشامل | CODEVORTEX<span class="tag">&lt;/title&gt;</span>
+
+  <span class="comment">&lt;!-- وصف الصفحة لمحرك البحث --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="val">"description"</span> <span class="attr">content=</span><span class="val">"تعلم HTML5 باحترافية.."</span><span class="tag">&gt;</span>
+
+  <span class="comment">&lt;!-- الكلمات المفتاحية --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="val">"keywords"</span> <span class="attr">content=</span><span class="val">"برمجة, HTML, كورس"</span><span class="tag">&gt;</span>
+
+  <span class="comment">&lt;!-- أسرار السوشيال ميديا (Open Graph) --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property=</span><span class="val">"og:title"</span> <span class="attr">content=</span><span class="val">"فورتكس للبرمجة"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property=</span><span class="val">"og:image"</span> <span class="attr">content=</span><span class="val">"preview.jpg"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span></code></pre>
+            </div>
+
+            <h2>قائمة التحقق الذهبية لـ SEO</h2>
+            <div class="check-list">
+                <ul>
+                    <li><b>العنوان (Title):</b> يجب أن يكون جذاباً ولا يتعدى 60 حرفاً.</li>
+                    <li><b>الوصف (Description):</b> ملخص مركز للمحتوى يشجع المستخدم على الضغط.</li>
+                    <li><b>الروابط الصديقة:</b> استخدم <code>/learn-html</code> بدلاً من <code>/page1?id=50</code>.</li>
+                    <li><b>وسم الـ Alt:</b> لا تترك صورة بدون وصف <code>alt="صورة توضيحية"</code>.</li>
+                </ul>
+            </div>
+
+            
+
+            <h2>لماذا نهتم بالـ Open Graph؟</h2>
+            <p>عندما ترسل رابط موقعك لصديق على واتساب أو فيسبوك، يظهر مربع يحتوي على صورة وعنوان. هذا ليس سحراً، بل هي وسوم <code>og:title</code> و <code>og:image</code>. هذه التفاصيل البسيطة تزيد من نسبة الضغط على روابطك (CTR) بنسبة تصل لـ 50%!</p>
+
+            <blockquote>
+                "المحتوى هو الملك، ولكن الـ SEO هو التاج الذي يجعله مرئياً للجميع."
+            </blockquote>
+        </article>
+        
+        <footer>
+            &copy; 2026 CODEVORTEX ACADEMY | SEARCH ENGINE OPTIMIZATION UNIT
+        </footer>
+    </main>
+
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>
